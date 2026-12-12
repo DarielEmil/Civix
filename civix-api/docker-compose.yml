@@ -1,0 +1,32 @@
+services:
+  sqlite:
+    build:
+      context: .
+      target: sqlite
+    environment: &database-environment
+      DATABASE_PATH: /data/civix.sqlite3
+    volumes:
+      - sqlite-data:/data
+    command:
+      - /bin/sh
+      - -ec
+      - |
+        if [ ! -e "$$DATABASE_PATH" ]; then
+          sqlite3 -batch -bail "$$DATABASE_PATH" 'PRAGMA schema_version;' >/dev/null
+        fi
+
+  api:
+    build:
+      context: .
+      target: api
+    environment: *database-environment
+    volumes:
+      - sqlite-data:/data
+    depends_on:
+      sqlite:
+        condition: service_completed_successfully
+    ports:
+      - "8000:8000"
+
+volumes:
+  sqlite-data:
