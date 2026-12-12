@@ -1,13 +1,20 @@
-import os
-from pathlib import Path
-
 import aiosqlite
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
 
-DEFAULT_DATABASE_PATH = Path(__file__).resolve().parent / "data" / "civix.sqlite3"
-DATABASE_PATH = Path(os.getenv("DATABASE_PATH") or DEFAULT_DATABASE_PATH)
+from auth import router as auth_router
+from database import DATABASE_PATH
 
 app = FastAPI(title="Civix API")
+app.include_router(auth_router)
+
+
+@app.exception_handler(RequestValidationError)
+async def validation_error(_request: Request, error: RequestValidationError) -> JSONResponse:
+    # Validation errors must not echo submitted credentials.
+    details = [{key: item[key] for key in ("type", "loc", "msg")} for item in error.errors()]
+    return JSONResponse(status_code=422, content={"detail": details})
 
 
 @app.get("/health")

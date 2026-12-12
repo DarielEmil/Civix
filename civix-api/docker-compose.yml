@@ -11,9 +11,8 @@ services:
       - /bin/sh
       - -ec
       - |
-        if [ ! -e "$$DATABASE_PATH" ]; then
-          sqlite3 -batch -bail "$$DATABASE_PATH" 'PRAGMA schema_version;' >/dev/null
-        fi
+        sqlite3 -batch -bail "$$DATABASE_PATH" 'PRAGMA schema_version;' >/dev/null
+        exec tail -f /dev/null
 
   api:
     build:
@@ -22,9 +21,6 @@ services:
     environment: *database-environment
     volumes:
       - sqlite-data:/data
-    depends_on:
-      sqlite:
-        condition: service_completed_successfully
     ports:
       - "8000:8000"
 
