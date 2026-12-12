@@ -1,4 +1,5 @@
 using System;
+using CivixApp.Services;
 using CivixApp.Ui;
 using Xamarin.Forms;
 
@@ -16,37 +17,90 @@ namespace CivixApp.Pages
             }
         }
 
-        private async void Back_Clicked(object sender, EventArgs e) => await CloseAsync();
+        protected override bool OnBackButtonPressed() => !Form.IsEnabled || base.OnBackButtonPressed();
 
-        private void Create_Clicked(object sender, EventArgs e)
+        private async void Back_Clicked(object sender, EventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(FullName.Value) || !Email.Value.Contains("@") || string.IsNullOrWhiteSpace(Password.Value))
+            if (!Form.IsEnabled)
             {
-                ShowError("Completa el nombre, el correo electrónico y la contraseña.");
                 return;
             }
 
-            if (Password.Value != Confirmation.Value)
+            Form.IsEnabled = false;
+            try
             {
-                ShowError("Las contraseñas deben coincidir.");
+                Password.Clear();
+                Confirmation.Clear();
+                await CloseAsync();
+            }
+            finally
+            {
+                Form.IsEnabled = true;
+            }
+        }
+
+        private async void Create_Clicked(object sender, EventArgs e)
+        {
+            if (!Form.IsEnabled)
+            {
+                return;
+            }
+
+            var fullName = FullName.Value.Trim();
+            var email = Email.Value.Trim();
+            var password = Password.Value;
+            if (fullName.Length == 0 || !email.Contains("@") || password.Length == 0)
+            {
+                Show("Completa el nombre, el correo electrónico y la contraseña.", true);
+                return;
+            }
+
+            if (password != Confirmation.Value)
+            {
+                Show("Las contraseñas deben coincidir.", true);
                 return;
             }
 
             if (!AcceptTerms.IsChecked)
             {
-                ShowError("Marca la casilla de términos para probar el formulario.");
+                Show("Acepta los términos y condiciones y el aviso de privacidad para crear tu cuenta.", true);
                 return;
             }
 
-            Password.Clear();
-            Confirmation.Clear();
-            ((App)Application.Current).ShowHome();
+            var app = (App)Application.Current;
+            var accountCreated = false;
+            Form.IsEnabled = false;
+            Show("Creando tu cuenta…", false);
+            try
+            {
+                await app.Auth.RegisterAsync(fullName, email, password);
+                accountCreated = true;
+                Show("Iniciando sesión…", false);
+                await app.SignInAsync(email, password);
+            }
+            catch (AuthApiException exception)
+            {
+                if (accountCreated || exception.AccountCreated)
+                {
+                    app.ShowLogin(email, "Tu cuenta ya fue creada. No pudimos iniciar sesión automáticamente; ingresa tu contraseña para continuar.");
+                }
+                else
+                {
+                    Show(exception.Message, true);
+                }
+            }
+            finally
+            {
+                Password.Clear();
+                Confirmation.Clear();
+                Form.IsEnabled = true;
+            }
         }
 
-        private void ShowError(string text)
+        private void Show(string text, bool error)
         {
             Result.Text = text;
-            Result.TextColor = CivixAppUi.Tone("Error");
+            Result.TextColor = CivixAppUi.Tone(error ? "Error" : "OnSurfaceVariant");
             Result.IsVisible = true;
         }
     }

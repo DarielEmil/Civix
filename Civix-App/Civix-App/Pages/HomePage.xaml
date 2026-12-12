@@ -11,7 +11,8 @@
                 <Image Source="{x:Static ui:CivixAppUi.Avatar}" Aspect="AspectFill" />
             </Frame>
             <StackLayout Grid.Column="1" Spacing="1" VerticalOptions="Center">
-                <Label Text="¡Hola!" Style="{StaticResource Title}" />
+                <Label x:Name="Greeting" Text="¡Hola!" Style="{StaticResource Title}"
+                       MaxLines="1" LineBreakMode="TailTruncation" />
                 <Grid ColumnDefinitions="16,*" ColumnSpacing="4">
                     <Label Text="{x:Static ui:Icons.Location}" Style="{StaticResource Icon}"
                            FontSize="16" TextColor="{StaticResource Primary}" />

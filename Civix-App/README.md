@@ -1,8 +1,34 @@
 # Civix-App
 
-Civix-App en Xamarin.Forms 5.0.0.2662. `Civix-App.sln` contiene la app compartida y los proyectos Android e iOS. Las seis pantallas se renderizan con controles de Xamarin.Forms y se pueden usar sin conexión.
+Civix es una aplicación móvil orientada a la participación ciudadana y al reporte de problemas en espacios públicos, como baches, fallas de alumbrado, acumulación de basura y fugas de agua.
+
+## Objetivo
+
+Facilitar que las personas identifiquen incidencias de su comunidad, consulten su ubicación y estado, y puedan iniciar el proceso de reporte desde una misma aplicación.
+
+## Alcance actual
+
+El proyecto es una vista previa interactiva para Android e iOS que incluye:
+
+- Registro e inicio de sesión conectados a la API de Civix.
+- Una página principal con categorías y ejemplos de incidencias recientes.
+- Un mapa ilustrativo con filtros y acceso al detalle de cada incidencia.
+- Detalles de incidencias, incluidos su estado y ejemplos de seguimiento.
+- Selección de una categoría para iniciar un reporte.
+
+Las incidencias y ubicaciones mostradas son datos de ejemplo. La recuperación de contraseña, el envío de evidencias y la confirmación de incidencias aún no están disponibles.
+
+## Tecnología y estructura
+
+Civix-App en Xamarin.Forms 5.0.0.2662. `Civix-App.sln` contiene la app compartida y los proyectos Android e iOS. El registro y el inicio de sesión requieren una conexión con la API de Civix.
 
 Las vistas XAML y su código C# están en [`Civix-App/Pages/`](Civix-App/Pages/). El tema de la app se edita en [`Civix-App/Ui/CivixAppTheme.xaml`](Civix-App/Ui/CivixAppTheme.xaml).
+
+## API de autenticación
+
+En `Debug` la URL predeterminada es `http://10.0.2.2:8000` en el emulador de Android y `http://127.0.0.1:8000` en el simulador de iOS. Para apuntar a otro entorno, agrega `-p:CivixApiBaseUrl=https://api.ejemplo.com` al comando de MSBuild. Las compilaciones `Release` necesitan una URL HTTPS explícita; las direcciones HTTP solo se aceptan para el host local de desarrollo en `Debug`.
+
+La app consulta `POST /auth/register`, `POST /auth/login` y `GET /auth/me`. Cada arranque comienza en Inicio de sesión y cerrar sesión descarta el token en memoria.
 
 ## Android
 

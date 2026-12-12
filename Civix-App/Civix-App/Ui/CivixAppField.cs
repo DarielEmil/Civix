@@ -86,7 +86,11 @@ namespace CivixApp.Ui
             }
         }
 
-        public string Value => entry.Text ?? string.Empty;
+        public string Value
+        {
+            get => entry.Text ?? string.Empty;
+            set => entry.Text = value;
+        }
 
         public void Clear() => entry.Text = string.Empty;
     }

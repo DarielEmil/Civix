@@ -42,6 +42,10 @@
     <Compile Include="MainActivity.cs" />
     <None Include="Properties\AndroidManifest.xml" />
     <AndroidResource Include="Resources\values\styles.xml" />
+    <AndroidResource Include="Resources\xml\network_security_config.xml" Condition="'$(Configuration)' == 'Debug'" />
+    <AndroidResource Include="Properties\Release\network_security_config.xml" Condition="'$(Configuration)' != 'Debug'">
+      <Link>Resources\xml\network_security_config.xml</Link>
+    </AndroidResource>
   </ItemGroup>
   <Import Project="$(MSBuildExtensionsPath)\Xamarin\Android\Xamarin.Android.CSharp.targets" />
 </Project>

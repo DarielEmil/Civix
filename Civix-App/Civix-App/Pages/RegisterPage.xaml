@@ -4,7 +4,7 @@
                  xmlns:ui="clr-namespace:CivixApp.Ui"
                  x:Class="CivixApp.Pages.RegisterPage" Title="Registro">
     <ScrollView>
-        <StackLayout Padding="16,12,16,24" Spacing="18">
+        <StackLayout x:Name="Form" Padding="16,12,16,24" Spacing="18">
             <Grid ColumnDefinitions="44,*,44">
                 <Button Text="{x:Static ui:Icons.Back}" Style="{StaticResource IconButton}"
                         AutomationProperties.Name="Volver al inicio de sesión" Clicked="Back_Clicked" />
@@ -21,7 +21,6 @@
                 <Label Text="Crea tu cuenta ciudadana" Style="{StaticResource Headline}" />
                 <Label Text="Únete para reportar fallas urbanas y recibir avisos cuando se resuelvan."
                        Style="{StaticResource Muted}" />
-                <Label Text="Registro de demostración. Usa datos de prueba." Style="{StaticResource Caption}" />
             </StackLayout>
             <Frame Style="{StaticResource Card}" CornerRadius="16" Padding="18">
                 <StackLayout Spacing="12">

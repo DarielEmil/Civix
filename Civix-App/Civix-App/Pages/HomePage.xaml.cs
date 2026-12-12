@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using CivixApp.Services;
 using CivixApp.Ui;
 using Xamarin.Forms;
 
@@ -7,6 +8,11 @@ namespace CivixApp.Pages
 {
     public partial class HomePage : CivixAppPage
     {
+        internal HomePage(UserProfile user) : this()
+        {
+            Greeting.Text = $"¡Hola, {user.FullName}!";
+        }
+
         public HomePage()
         {
             InitializeComponent();

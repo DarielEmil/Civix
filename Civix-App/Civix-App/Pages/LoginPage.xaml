@@ -4,7 +4,7 @@
                  xmlns:ui="clr-namespace:CivixApp.Ui"
                  x:Class="CivixApp.Pages.LoginPage" Title="Inicio de sesión">
     <ScrollView>
-        <StackLayout Padding="16,32,16,24" Spacing="20">
+        <StackLayout x:Name="Form" Padding="16,32,16,24" Spacing="20">
             <StackLayout Spacing="6">
                 <Frame BackgroundColor="{StaticResource Primary}" CornerRadius="16" HasShadow="False" Padding="0"
                        HeightRequest="64" WidthRequest="64" HorizontalOptions="Center" Margin="0,6,0,5">
@@ -15,8 +15,6 @@
                 <Label Text="Inicia sesión en tu cuenta" Style="{StaticResource SectionTitle}" HorizontalTextAlignment="Center" />
                 <Label Text="Reporta incidencias y da seguimiento a las mejoras de tu comunidad."
                        Style="{StaticResource Muted}" HorizontalTextAlignment="Center" />
-                <Label Text="Acceso de demostración. Usa datos de prueba."
-                       Style="{StaticResource Caption}" HorizontalTextAlignment="Center" />
             </StackLayout>
             <Frame Style="{StaticResource Card}" CornerRadius="16" Padding="20">
                 <StackLayout Spacing="14">
