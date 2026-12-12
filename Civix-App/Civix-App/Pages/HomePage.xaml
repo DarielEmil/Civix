@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ui:CivixAppPage xmlns="http://xamarin.com/schemas/2014/forms"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                 xmlns:ui="clr-namespace:CivixApp.Ui"
+                 x:Class="CivixApp.Pages.HomePage" Title="Inicio">
+    <Grid RowDefinitions="Auto,*,Auto" RowSpacing="0">
+        <Grid Padding="16,12,16,10" ColumnDefinitions="44,*,48" ColumnSpacing="12">
+            <Frame Padding="0" CornerRadius="22" HasShadow="False"
+                   WidthRequest="44" HeightRequest="44" VerticalOptions="Center"
+                   BorderColor="{StaticResource OutlineVariant}" IsClippedToBounds="True">
+                <Image Source="{x:Static ui:CivixAppUi.Avatar}" Aspect="AspectFill" />
+            </Frame>
+            <StackLayout Grid.Column="1" Spacing="1" VerticalOptions="Center">
+                <Label Text="¡Hola!" Style="{StaticResource Title}" />
+                <Grid ColumnDefinitions="16,*" ColumnSpacing="4">
+                    <Label Text="{x:Static ui:Icons.Location}" Style="{StaticResource Icon}"
+                           FontSize="16" TextColor="{StaticResource Primary}" />
+                    <Label Grid.Column="1" Text="Col. Roma Norte, CDMX" Style="{StaticResource Muted}" />
+                </Grid>
+            </StackLayout>
+            <Grid Grid.Column="2" HeightRequest="48">
+                <Button Text="{x:Static ui:Icons.Bell}" Style="{StaticResource IconButton}"
+                        IsEnabled="False" VerticalOptions="Center"
+                        AutomationProperties.Name="Notificaciones, 3 sin leer" />
+                <Frame Padding="0" WidthRequest="18" HeightRequest="18" CornerRadius="9"
+                       HorizontalOptions="End" VerticalOptions="Start" HasShadow="False"
+                       BackgroundColor="{StaticResource Error}" InputTransparent="True">
+                    <Label Text="3" Style="{StaticResource Caption}" TextColor="{StaticResource OnError}"
+                           HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                </Frame>
+            </Grid>
+        </Grid>
+
+        <ScrollView x:Name="Feed" Grid.Row="1">
+            <StackLayout Padding="16,0,16,24" Spacing="20">
+                <Frame BackgroundColor="{StaticResource Primary}" CornerRadius="16" Padding="24" HasShadow="False">
+                    <StackLayout Spacing="8">
+                        <Label Text="¿Ves algo que reparar en tu calle?" Style="{StaticResource Heading}"
+                               TextColor="{StaticResource OnPrimary}" />
+                        <Label Text="Envía una fotografía y ubicación exacta al equipo municipal en menos de un minuto."
+                               TextColor="{StaticResource OnPrimary}" />
+                        <Button x:Name="ReportButton" Text="Reportar un problema" Style="{StaticResource PrimaryButton}"
+                                BackgroundColor="{StaticResource CardSurface}" TextColor="{StaticResource Primary}"
+                                Margin="0,4,0,0" Clicked="Report_Clicked" />
+                    </StackLayout>
+                </Frame>
+
+                <StackLayout Spacing="8">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="Situación en tu zona" Style="{StaticResource SectionTitle}" />
+                        <Button x:Name="MapButton" Grid.Column="1" Text="Ver mapa" Style="{StaticResource LinkButton}" Clicked="Map_Clicked" />
+                    </Grid>
+                    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                        <Frame Style="{StaticResource Card}">
+                            <StackLayout Spacing="2">
+                                <Label Text="18" Style="{StaticResource Headline}" TextColor="{StaticResource Primary}" />
+                                <Label Text="Activas cerca" Style="{StaticResource Caption}" />
+                            </StackLayout>
+                        </Frame>
+                        <Frame Grid.Column="1" Style="{StaticResource Card}">
+                            <StackLayout Spacing="2">
+                                <Label Text="42" Style="{StaticResource Headline}" TextColor="{StaticResource Success}" />
+                                <Label Text="Resueltas" Style="{StaticResource Caption}" />
+                            </StackLayout>
+                        </Frame>
+                        <Frame Grid.Column="2" Style="{StaticResource Card}">
+                            <StackLayout Spacing="2">
+                                <Label Text="24 h" Style="{StaticResource Headline}" />
+                                <Label Text="Respuesta" Style="{StaticResource Caption}" />
+                            </StackLayout>
+                        </Frame>
+                    </Grid>
+                </StackLayout>
+
+                <StackLayout Spacing="12">
+                    <Label Text="Categorías frecuentes" Style="{StaticResource SectionTitle}" />
+                    <Grid x:Name="Categories" ColumnDefinitions="*,*,*" RowDefinitions="Auto,Auto"
+                          ColumnSpacing="8" RowSpacing="8" />
+                </StackLayout>
+
+                <StackLayout x:Name="RecentIncidents" Spacing="10">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="Incidencias recientes" Style="{StaticResource SectionTitle}" />
+                        <Button Grid.Column="1" Text="Explorar todas" Style="{StaticResource LinkButton}" Clicked="Map_Clicked" />
+                    </Grid>
+                </StackLayout>
+            </StackLayout>
+        </ScrollView>
+
+        <ui:CivixAppTabBar Grid.Row="2" MapTapped="Map_Clicked" ReportTapped="Report_Clicked"
+                        ProfileTapped="Profile_Clicked" />
+    </Grid>
+</ui:CivixAppPage>

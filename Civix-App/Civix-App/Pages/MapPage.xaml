@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ui:CivixAppPage xmlns="http://xamarin.com/schemas/2014/forms"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                 xmlns:ui="clr-namespace:CivixApp.Ui"
+                 x:Class="CivixApp.Pages.MapPage" Title="Mapa de incidencias">
+    <Grid RowDefinitions="*,Auto" RowSpacing="0">
+        <ScrollView BackgroundColor="{StaticResource SurfaceLow}">
+            <Grid RowDefinitions="Auto,330,Auto" RowSpacing="0">
+                <ui:StreetMap x:Name="Map" Grid.RowSpan="2" />
+                <StackLayout Padding="16,16,16,0" Spacing="10">
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                        <Frame Style="{StaticResource Card}" Padding="12,0">
+                            <Grid ColumnDefinitions="22,*" ColumnSpacing="8" HeightRequest="48">
+                                <Label Text="{x:Static ui:Icons.Search}" Style="{StaticResource Icon}"
+                                       TextColor="{StaticResource OnSurfaceVariant}" />
+                                <Entry Grid.Column="1" Style="{StaticResource Field}" IsReadOnly="True"
+                                       Placeholder="Buscar calle o colonia…" AutomationProperties.Name="Búsqueda de demostración" />
+                            </Grid>
+                        </Frame>
+                        <Button x:Name="ListButton" Grid.Column="1" Text="Lista" Style="{StaticResource LinkButton}"
+                                CornerRadius="12" BackgroundColor="{StaticResource CardSurface}" BorderWidth="1"
+                                BorderColor="{StaticResource OutlineVariant}" Clicked="List_Clicked" />
+                    </Grid>
+                    <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never">
+                        <StackLayout x:Name="Filters" Orientation="Horizontal" Spacing="6" />
+                    </ScrollView>
+                </StackLayout>
+
+                <Frame Grid.Row="2" Margin="12,0,12,16" CornerRadius="20" Padding="16" Style="{StaticResource Card}">
+                    <StackLayout Spacing="12">
+                        <BoxView HeightRequest="4" WidthRequest="36" HorizontalOptions="Center"
+                                 Color="{StaticResource OutlineVariant}" CornerRadius="2" />
+                        <Grid ColumnDefinitions="80,*" ColumnSpacing="12">
+                            <Frame Padding="0" HeightRequest="80" CornerRadius="12" HasShadow="False" IsClippedToBounds="True">
+                                <Image x:Name="Thumbnail" Aspect="AspectFill" />
+                            </Frame>
+                            <StackLayout Grid.Column="1" Spacing="4" VerticalOptions="Center">
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="6">
+                                    <Label x:Name="IncidentCategory" Style="{StaticResource Caption}" TextColor="{StaticResource Primary}"
+                                           VerticalOptions="Center" />
+                                    <ContentView x:Name="IncidentBadge" Grid.Column="1" />
+                                </Grid>
+                                <Label x:Name="IncidentTitle" Style="{StaticResource Title}" />
+                                <Label x:Name="IncidentLocation" Style="{StaticResource Muted}" />
+                            </StackLayout>
+                        </Grid>
+                        <Button Text="Ver detalle de incidencia" Style="{StaticResource PrimaryButton}" Clicked="Detail_Clicked" />
+                    </StackLayout>
+                </Frame>
+            </Grid>
+        </ScrollView>
+        <ui:CivixAppTabBar Grid.Row="1" OnMap="True" HomeTapped="Home_Clicked" ReportTapped="Report_Clicked"
+                        ProfileTapped="Profile_Clicked" />
+    </Grid>
+</ui:CivixAppPage>

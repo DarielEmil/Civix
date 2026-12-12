@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ui:CivixAppPage xmlns="http://xamarin.com/schemas/2014/forms"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                 xmlns:ui="clr-namespace:CivixApp.Ui"
+                 x:Class="CivixApp.Pages.RegisterPage" Title="Registro">
+    <ScrollView>
+        <StackLayout Padding="16,12,16,24" Spacing="18">
+            <Grid ColumnDefinitions="44,*,44">
+                <Button Text="{x:Static ui:Icons.Back}" Style="{StaticResource IconButton}"
+                        AutomationProperties.Name="Volver al inicio de sesión" Clicked="Back_Clicked" />
+                <StackLayout Grid.Column="1" Orientation="Horizontal" Spacing="8" HorizontalOptions="Center" VerticalOptions="Center">
+                    <Frame BackgroundColor="{StaticResource Primary}" CornerRadius="8" HasShadow="False" Padding="0"
+                           HeightRequest="32" WidthRequest="32">
+                        <Label Text="{x:Static ui:Icons.Location}" Style="{StaticResource Icon}"
+                               TextColor="{StaticResource OnPrimary}" FontSize="21" />
+                    </Frame>
+                    <Label Text="Civix-App" Style="{StaticResource Title}" VerticalOptions="Center" />
+                </StackLayout>
+            </Grid>
+            <StackLayout Spacing="4">
+                <Label Text="Crea tu cuenta ciudadana" Style="{StaticResource Headline}" />
+                <Label Text="Únete para reportar fallas urbanas y recibir avisos cuando se resuelvan."
+                       Style="{StaticResource Muted}" />
+                <Label Text="Registro de demostración. Usa datos de prueba." Style="{StaticResource Caption}" />
+            </StackLayout>
+            <Frame Style="{StaticResource Card}" CornerRadius="16" Padding="18">
+                <StackLayout Spacing="12">
+                    <ui:CivixAppField x:Name="FullName" FieldName="Nombre completo" Glyph="{x:Static ui:Icons.Person}"
+                                   Placeholder="Ej. Sofía Mendoza" />
+                    <ui:CivixAppField x:Name="Email" FieldName="Correo electrónico" Glyph="{x:Static ui:Icons.Mail}"
+                                   IsEmail="True" Placeholder="sofia.mendoza@ejemplo.com" />
+                    <ui:CivixAppField x:Name="Password" FieldName="Contraseña" Glyph="{x:Static ui:Icons.Lock}"
+                                   HasPassword="True" Placeholder="Crea una contraseña" />
+                    <ui:CivixAppField x:Name="Confirmation" FieldName="Confirmar contraseña"
+                                   Glyph="{x:Static ui:Icons.Verified}" HasPassword="True" Placeholder="Repite tu contraseña" />
+                    <Grid ColumnDefinitions="48,*" ColumnSpacing="4">
+                        <Label x:Name="TermsLabel" Grid.Column="1" Text="Acepto los términos y condiciones y el aviso de privacidad."
+                               Style="{StaticResource Muted}" LineBreakMode="WordWrap" VerticalOptions="Center" />
+                        <CheckBox x:Name="AcceptTerms" Color="{StaticResource Primary}" HeightRequest="48"
+                                  VerticalOptions="Center" AutomationProperties.LabeledBy="{x:Reference TermsLabel}" />
+                    </Grid>
+                    <Button Text="Crear cuenta" Style="{StaticResource PrimaryButton}" Clicked="Create_Clicked" />
+                    <Label x:Name="Result" IsVisible="False" Style="{StaticResource Muted}" />
+                </StackLayout>
+            </Frame>
+            <StackLayout Spacing="0">
+                <Label Text="¿Ya tienes una cuenta?" Style="{StaticResource Muted}" HorizontalTextAlignment="Center" />
+                <Button Text="Inicia sesión" Style="{StaticResource LinkButton}"
+                        HorizontalOptions="Center" Clicked="Back_Clicked" />
+            </StackLayout>
+        </StackLayout>
+    </ScrollView>
+</ui:CivixAppPage>

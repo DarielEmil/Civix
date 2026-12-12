@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ui:CivixAppPage xmlns="http://xamarin.com/schemas/2014/forms"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                 xmlns:ui="clr-namespace:CivixApp.Ui"
+                 x:Class="CivixApp.Pages.CategoryPage" Title="Nuevo reporte">
+    <Grid RowDefinitions="Auto,*,Auto" RowSpacing="0">
+        <StackLayout Padding="16,12" BackgroundColor="{StaticResource CardSurface}" Spacing="10">
+            <Grid ColumnDefinitions="44,*,44">
+                <Button Text="{x:Static ui:Icons.Back}" Style="{StaticResource IconButton}"
+                        AutomationProperties.Name="Volver atrás" Clicked="Back_Clicked" />
+                <StackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
+                    <Label Text="Nuevo reporte" Style="{StaticResource Title}" HorizontalTextAlignment="Center" />
+                    <Label Text="Paso 1 de 4 · Categoría" Style="{StaticResource Caption}" HorizontalTextAlignment="Center" />
+                </StackLayout>
+            </Grid>
+            <ProgressBar Progress="0.25" ProgressColor="{StaticResource Primary}"
+                         AutomationProperties.Name="Progreso del reporte: 1 de 4" />
+        </StackLayout>
+        <ScrollView Grid.Row="1">
+            <StackLayout Padding="16,20,16,16" Spacing="16">
+                <StackLayout Spacing="4">
+                    <Label Text="¿Qué problema deseas reportar?" Style="{StaticResource Heading}" />
+                    <Label Text="Selecciona la categoría que mejor describa la incidencia para enviarla al área correcta."
+                           Style="{StaticResource Muted}" />
+                </StackLayout>
+                <StackLayout x:Name="Options" Spacing="10" />
+            </StackLayout>
+        </ScrollView>
+        <StackLayout Grid.Row="2" BackgroundColor="{StaticResource CardSurface}" Padding="16,10" Spacing="6">
+            <Label x:Name="PreviewMessage" IsVisible="False" Style="{StaticResource Muted}" />
+            <Button Text="Continuar a evidencias" Style="{StaticResource PrimaryButton}" Clicked="Continue_Clicked" />
+        </StackLayout>
+    </Grid>
+</ui:CivixAppPage>

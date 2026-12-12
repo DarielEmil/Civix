@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ui:CivixAppPage xmlns="http://xamarin.com/schemas/2014/forms"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                 xmlns:ui="clr-namespace:CivixApp.Ui"
+                 x:Class="CivixApp.Pages.LoginPage" Title="Inicio de sesión">
+    <ScrollView>
+        <StackLayout Padding="16,32,16,24" Spacing="20">
+            <StackLayout Spacing="6">
+                <Frame BackgroundColor="{StaticResource Primary}" CornerRadius="16" HasShadow="False" Padding="0"
+                       HeightRequest="64" WidthRequest="64" HorizontalOptions="Center" Margin="0,6,0,5">
+                    <Label Text="{x:Static ui:Icons.Location}" Style="{StaticResource Icon}"
+                           TextColor="{StaticResource OnPrimary}" FontSize="36" />
+                </Frame>
+                <Label Text="Civix-App" Style="{StaticResource Headline}" HorizontalTextAlignment="Center" />
+                <Label Text="Inicia sesión en tu cuenta" Style="{StaticResource SectionTitle}" HorizontalTextAlignment="Center" />
+                <Label Text="Reporta incidencias y da seguimiento a las mejoras de tu comunidad."
+                       Style="{StaticResource Muted}" HorizontalTextAlignment="Center" />
+                <Label Text="Acceso de demostración. Usa datos de prueba."
+                       Style="{StaticResource Caption}" HorizontalTextAlignment="Center" />
+            </StackLayout>
+            <Frame Style="{StaticResource Card}" CornerRadius="16" Padding="20">
+                <StackLayout Spacing="14">
+                    <ui:CivixAppField x:Name="Email" FieldName="Correo electrónico" Glyph="{x:Static ui:Icons.Mail}"
+                                   IsEmail="True" Placeholder="sofia.mendoza@ejemplo.com" />
+                    <ui:CivixAppField x:Name="Password" FieldName="Contraseña" Glyph="{x:Static ui:Icons.Lock}"
+                                   HasPassword="True" Placeholder="Ingresa tu contraseña" />
+                    <Button Text="¿Olvidaste tu contraseña?" Style="{StaticResource LinkButton}"
+                            HorizontalOptions="End" Clicked="Recover_Clicked" />
+                    <Button Text="Iniciar sesión" Style="{StaticResource PrimaryButton}" Clicked="Login_Clicked" />
+                    <Label x:Name="Result" IsVisible="False" Style="{StaticResource Muted}" />
+                </StackLayout>
+            </Frame>
+            <StackLayout Spacing="0">
+                <Label Text="¿Aún no tienes una cuenta?" Style="{StaticResource Muted}" HorizontalTextAlignment="Center" />
+                <Button Text="Crear cuenta" Style="{StaticResource LinkButton}"
+                        HorizontalOptions="Center" Clicked="Register_Clicked" />
+            </StackLayout>
+        </StackLayout>
+    </ScrollView>
+</ui:CivixAppPage>

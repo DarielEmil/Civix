@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ui:CivixAppPage xmlns="http://xamarin.com/schemas/2014/forms"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                 xmlns:ui="clr-namespace:CivixApp.Ui"
+                 x:Class="CivixApp.Pages.IncidentPage" Title="Detalle de incidencia">
+    <Grid RowDefinitions="Auto,*,Auto" RowSpacing="0">
+        <Grid ColumnDefinitions="44,*,44" Padding="16,10" BackgroundColor="{StaticResource CardSurface}">
+            <Button Text="{x:Static ui:Icons.Back}" Style="{StaticResource IconButton}"
+                    AutomationProperties.Name="Volver atrás" Clicked="Back_Clicked" />
+            <StackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
+                <Label Text="Detalle de incidencia" Style="{StaticResource Title}" HorizontalTextAlignment="Center" />
+                <Label x:Name="Reference" Text="#FC-2026-0842" Style="{StaticResource Mono}" HorizontalTextAlignment="Center" />
+            </StackLayout>
+            <Button Grid.Column="2" Text="{x:Static ui:Icons.Share}" Style="{StaticResource IconButton}"
+                    AutomationProperties.Name="Compartir incidencia" IsEnabled="False" />
+        </Grid>
+        <ScrollView Grid.Row="1">
+            <StackLayout Spacing="20">
+                <Grid HeightRequest="224">
+                    <Image x:Name="Photo" Aspect="AspectFill" />
+                    <Frame BackgroundColor="{StaticResource OnSurface}" HorizontalOptions="End" VerticalOptions="End"
+                           Margin="12" Padding="8,4" CornerRadius="14" HasShadow="False">
+                        <Label Text="1 foto de muestra" Style="{StaticResource Caption}" TextColor="{StaticResource OnPrimary}" />
+                    </Frame>
+                </Grid>
+                <StackLayout Padding="16,0,16,20" Spacing="18">
+                    <StackLayout Spacing="10">
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                            <Label x:Name="CategoryName" Style="{StaticResource Caption}" TextColor="{StaticResource Primary}"
+                                   VerticalOptions="Center" />
+                            <ContentView x:Name="StatusBadge" Grid.Column="1" />
+                        </Grid>
+                        <Label x:Name="IncidentTitle" Style="{StaticResource Heading}" />
+                        <Label x:Name="Description" Style="{StaticResource Muted}" />
+                        <Label x:Name="Date" Text="Publicado el 8 dic 2026 · 10:15 h" Style="{StaticResource Caption}" />
+                    </StackLayout>
+                    <Frame x:Name="Confirmations" Style="{StaticResource Card}" Padding="16">
+                        <Grid ColumnDefinitions="44,*" ColumnSpacing="10">
+                            <Frame BackgroundColor="{StaticResource SecondaryContainer}" Padding="0" HasShadow="False"
+                                   WidthRequest="42" HeightRequest="42" CornerRadius="21">
+                                <Label Text="{x:Static ui:Icons.Confirm}" Style="{StaticResource Icon}"
+                                       TextColor="{StaticResource OnSecondaryContainer}" />
+                            </Frame>
+                            <StackLayout Grid.Column="1" VerticalOptions="Center" Spacing="3">
+                                <Label Text="24 ciudadanos" Style="{StaticResource Title}" />
+                                <Label Text="confirmaron este problema" Style="{StaticResource Muted}" />
+                            </StackLayout>
+                        </Grid>
+                    </Frame>
+                    <StackLayout Spacing="10">
+                        <Label Text="Ubicación" Style="{StaticResource SectionTitle}" />
+                        <Frame Style="{StaticResource Card}" Padding="0" HasShadow="False" IsClippedToBounds="True">
+                            <StackLayout Spacing="0">
+                                <ui:StreetMap x:Name="MiniMap" HeightRequest="112" />
+                                <Label x:Name="Location" Style="{StaticResource Muted}" Margin="12" />
+                            </StackLayout>
+                        </Frame>
+                    </StackLayout>
+                    <StackLayout x:Name="Timeline" Spacing="12">
+                        <Label Text="Seguimiento del reporte" Style="{StaticResource SectionTitle}" />
+                    </StackLayout>
+                </StackLayout>
+            </StackLayout>
+        </ScrollView>
+        <StackLayout Grid.Row="2" BackgroundColor="{StaticResource CardSurface}" Padding="16,10">
+            <Button x:Name="ConfirmButton" Text="Confirmar que el problema existe"
+                    Style="{StaticResource PrimaryButton}" Clicked="Confirm_Clicked" />
+        </StackLayout>
+    </Grid>
+</ui:CivixAppPage>
