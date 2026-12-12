@@ -11,6 +11,11 @@ namespace CivixApp.Pages
         internal HomePage(UserProfile user) : this()
         {
             Greeting.Text = $"¡Hola, {user.FullName}!";
+            UserEmail.Text = user.Email;
+            if (!string.IsNullOrWhiteSpace(user.Location))
+            {
+                UserLocation.Text = user.Location;
+            }
         }
 
         public HomePage()

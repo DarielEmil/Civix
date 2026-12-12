@@ -13,5 +13,8 @@ namespace CivixApp.Services
 
         [DataMember(Name = "email", IsRequired = true)]
         public string Email { get; private set; }
+
+        [DataMember(Name = "location")]
+        public string Location { get; private set; }
     }
 }

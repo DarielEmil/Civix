@@ -34,6 +34,7 @@ class User(Base):
     full_name: Mapped[str]
     email: Mapped[str] = mapped_column(unique=True)
     password_hash: Mapped[str]
+    location: Mapped[str | None]
 
 
 class AuthSession(Base):
@@ -65,6 +66,9 @@ async def initialize_schema() -> None:
             # Serialize schema inspection and creation across SQLite processes.
             await connection.exec_driver_sql("BEGIN IMMEDIATE")
             await connection.run_sync(Base.metadata.create_all)
+            columns = await connection.exec_driver_sql("PRAGMA table_info(users)")
+            if not any(column["name"] == "location" for column in columns.mappings()):
+                await connection.exec_driver_sql("ALTER TABLE users ADD COLUMN location VARCHAR")
 
         schema_ready = True
 

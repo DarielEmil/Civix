@@ -5,8 +5,6 @@ namespace CivixApp.Ui
 {
     public static class CivixAppUi
     {
-        public static ImageSource Avatar => Photo("avatar-sofia.jpg");
-
         internal static Color Tone(string key) => (Color)CivixAppTheme.Shared[key];
 
         internal static Style Style(string key) => (Style)CivixAppTheme.Shared[key];

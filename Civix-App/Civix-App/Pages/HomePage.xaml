@@ -4,22 +4,20 @@
                  xmlns:ui="clr-namespace:CivixApp.Ui"
                  x:Class="CivixApp.Pages.HomePage" Title="Inicio">
     <Grid RowDefinitions="Auto,*,Auto" RowSpacing="0">
-        <Grid Padding="16,12,16,10" ColumnDefinitions="44,*,48" ColumnSpacing="12">
-            <Frame Padding="0" CornerRadius="22" HasShadow="False"
-                   WidthRequest="44" HeightRequest="44" VerticalOptions="Center"
-                   BorderColor="{StaticResource OutlineVariant}" IsClippedToBounds="True">
-                <Image Source="{x:Static ui:CivixAppUi.Avatar}" Aspect="AspectFill" />
-            </Frame>
-            <StackLayout Grid.Column="1" Spacing="1" VerticalOptions="Center">
+        <Grid Padding="16,12,16,10" ColumnDefinitions="*,48" ColumnSpacing="12">
+            <StackLayout Spacing="2" VerticalOptions="Center">
                 <Label x:Name="Greeting" Text="¡Hola!" Style="{StaticResource Title}"
+                       MaxLines="1" LineBreakMode="TailTruncation" />
+                <Label x:Name="UserEmail" Style="{StaticResource Muted}"
                        MaxLines="1" LineBreakMode="TailTruncation" />
                 <Grid ColumnDefinitions="16,*" ColumnSpacing="4">
                     <Label Text="{x:Static ui:Icons.Location}" Style="{StaticResource Icon}"
                            FontSize="16" TextColor="{StaticResource Primary}" />
-                    <Label Grid.Column="1" Text="Col. Roma Norte, CDMX" Style="{StaticResource Muted}" />
+                    <Label x:Name="UserLocation" Grid.Column="1" Text="Ubicación sin registrar"
+                           Style="{StaticResource Muted}" MaxLines="2" LineBreakMode="TailTruncation" />
                 </Grid>
             </StackLayout>
-            <Grid Grid.Column="2" HeightRequest="48">
+            <Grid Grid.Column="1" HeightRequest="48" VerticalOptions="Center">
                 <Button Text="{x:Static ui:Icons.Bell}" Style="{StaticResource IconButton}"
                         IsEnabled="False" VerticalOptions="Center"
                         AutomationProperties.Name="Notificaciones, 3 sin leer" />

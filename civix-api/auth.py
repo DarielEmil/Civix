@@ -39,12 +39,14 @@ class LoginRequest(BaseModel):
 class RegistrationRequest(LoginRequest):
     full_name: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=120)]
     password: SecretStr = Field(min_length=8, max_length=128)
+    location: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=120)] | None = None
 
 
 class PublicUser(BaseModel):
     id: int
     full_name: str
     email: str
+    location: str | None
 
 
 class LoginResponse(BaseModel):
@@ -73,7 +75,12 @@ async def register(body: RegistrationRequest, database: DatabaseSession) -> Publ
     password_hash = await run_in_threadpool(password_hasher.hash, body.password.get_secret_value())
     statement = (
         insert(User)
-        .values(full_name=body.full_name, email=body.email, password_hash=password_hash)
+        .values(
+            full_name=body.full_name,
+            email=body.email,
+            password_hash=password_hash,
+            location=body.location,
+        )
         .on_conflict_do_nothing(index_elements=[User.email])
         .returning(User.id)
     )
@@ -81,7 +88,7 @@ async def register(body: RegistrationRequest, database: DatabaseSession) -> Publ
     if user_id is None:
         raise HTTPException(status_code=409, detail="Email already registered")
     await database.commit()
-    return PublicUser(id=user_id, full_name=body.full_name, email=body.email)
+    return PublicUser(id=user_id, full_name=body.full_name, email=body.email, location=body.location)
 
 
 @router.post("/login")
@@ -117,7 +124,7 @@ async def me(
         raise unauthorized()
 
     statement = (
-        select(User.id, User.full_name, User.email)
+        select(User.id, User.full_name, User.email, User.location)
         .join(AuthSession)
         .where(
             AuthSession.token_digest == sha256(credentials.credentials.encode()).digest(),
@@ -127,4 +134,4 @@ async def me(
     user = (await database.execute(statement)).one_or_none()
     if user is None:
         raise unauthorized()
-    return PublicUser(id=user.id, full_name=user.full_name, email=user.email)
+    return PublicUser(id=user.id, full_name=user.full_name, email=user.email, location=user.location)

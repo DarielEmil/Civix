@@ -26,9 +26,9 @@ namespace CivixApp.Services
             this.baseAddress = baseAddress;
         }
 
-        internal Task<UserProfile> RegisterAsync(string fullName, string email, string password) =>
+        internal Task<UserProfile> RegisterAsync(string fullName, string email, string password, string location) =>
             SendAsync<UserProfile>("auth/register", HttpStatusCode.Created,
-                new Credentials { FullName = fullName, Email = email, Password = password });
+                new Credentials { FullName = fullName, Email = email, Password = password, Location = location });
 
         internal async Task LoginAsync(string email, string password)
         {
@@ -165,7 +165,7 @@ namespace CivixApp.Services
                 case HttpStatusCode.BadRequest:
                 case (HttpStatusCode)422:
                     return path == "auth/register" ?
-                        "Escribe un correo válido, un nombre de hasta 120 caracteres y una contraseña de 8 a 128 caracteres." :
+                        "Revisa el correo, el nombre y la ubicación (hasta 120 caracteres), y la contraseña (8 a 128 caracteres)." :
                         "La API rechazó los datos de la solicitud.";
                 case HttpStatusCode.Unauthorized:
                     return path == "auth/login" ? "El correo o la contraseña no son correctos." :
@@ -193,6 +193,9 @@ namespace CivixApp.Services
 
             [DataMember(Name = "password")]
             public string Password { get; set; }
+
+            [DataMember(Name = "location", EmitDefaultValue = false)]
+            public string Location { get; set; }
         }
 
         [DataContract]

@@ -48,6 +48,7 @@ namespace CivixApp.Pages
 
             var fullName = FullName.Value.Trim();
             var email = Email.Value.Trim();
+            var location = UserLocation.Value.Trim();
             var password = Password.Value;
             if (fullName.Length == 0 || !email.Contains("@") || password.Length == 0)
             {
@@ -73,7 +74,7 @@ namespace CivixApp.Pages
             Show("Creando tu cuenta…", false);
             try
             {
-                await app.Auth.RegisterAsync(fullName, email, password);
+                await app.Auth.RegisterAsync(fullName, email, password, location.Length == 0 ? null : location);
                 accountCreated = true;
                 Show("Iniciando sesión…", false);
                 await app.SignInAsync(email, password);

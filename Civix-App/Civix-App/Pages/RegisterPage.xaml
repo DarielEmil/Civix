@@ -28,6 +28,8 @@
                                    Placeholder="Ej. Sofía Mendoza" />
                     <ui:CivixAppField x:Name="Email" FieldName="Correo electrónico" Glyph="{x:Static ui:Icons.Mail}"
                                    IsEmail="True" Placeholder="sofia.mendoza@ejemplo.com" />
+                    <ui:CivixAppField x:Name="UserLocation" FieldName="Ubicación (opcional)"
+                                   Glyph="{x:Static ui:Icons.Location}" Placeholder="Ej. Colonia y ciudad" />
                     <ui:CivixAppField x:Name="Password" FieldName="Contraseña" Glyph="{x:Static ui:Icons.Lock}"
                                    HasPassword="True" Placeholder="Crea una contraseña" />
                     <ui:CivixAppField x:Name="Confirmation" FieldName="Confirmar contraseña"
