@@ -24,6 +24,7 @@ namespace CivixApp
         });
 
         internal AuthApiService Auth { get; }
+        internal CivixApiService Api { get; }
 
         public App() : this(false)
         {
@@ -33,7 +34,9 @@ namespace CivixApp
         {
             var developmentHost = Device.RuntimePlatform == Device.Android ? "10.0.2.2" :
                 isIosSimulator ? "127.0.0.1" : null;
-            Auth = new AuthApiService(Client, ApiConfiguration.GetBaseAddress(developmentHost));
+            var baseAddress = ApiConfiguration.GetBaseAddress(developmentHost);
+            Auth = new AuthApiService(Client, baseAddress);
+            Api = new CivixApiService(Client, baseAddress, Auth);
             Resources = CivixAppTheme.Shared;
             ShowLogin();
         }

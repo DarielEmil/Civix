@@ -74,6 +74,14 @@ namespace CivixApp.Services
             return SendAsync<UserProfile>("auth/me", HttpStatusCode.OK, token: token);
         }
 
+        internal string GetAccessToken()
+        {
+            lock (sessionLock)
+            {
+                return accessToken;
+            }
+        }
+
         internal void SignOut()
         {
             lock (sessionLock)

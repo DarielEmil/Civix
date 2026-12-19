@@ -5,9 +5,11 @@ from fastapi.responses import JSONResponse
 
 from auth import router as auth_router
 from database import DATABASE_PATH
+from incidents import router as incidents_router
 
 app = FastAPI(title="Civix API")
 app.include_router(auth_router)
+app.include_router(incidents_router)
 
 
 @app.exception_handler(RequestValidationError)

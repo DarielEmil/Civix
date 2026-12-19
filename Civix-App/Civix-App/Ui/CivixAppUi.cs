@@ -5,7 +5,47 @@ namespace CivixApp.Ui
 {
     public static class CivixAppUi
     {
-        internal static Color Tone(string key) => (Color)CivixAppTheme.Shared[key];
+        internal static Color Tone(string key) =>
+            CivixAppTheme.Shared.TryGetValue(key ?? string.Empty, out var value) && value is Color color
+                ? color
+                : (Color)CivixAppTheme.Shared["OnSurfaceVariant"];
+
+        internal static string IconGlyph(string key)
+        {
+            switch (key)
+            {
+                case "warning": return Icons.Warning;
+                case "light": return Icons.Light;
+                case "trash": return Icons.Trash;
+                case "water": return Icons.Water;
+                case "walk": return Icons.Walk;
+                case "traffic": return Icons.Traffic;
+                case "work": return Icons.Work;
+                case "check": return Icons.Check;
+                default: return Icons.More;
+            }
+        }
+
+        internal static (string Label, string Background, string Foreground, string Icon) StatusPresentation(string status)
+        {
+            switch (status)
+            {
+                case "in_progress":
+                    return ("En proceso", "PrimaryContainer", "OnPrimaryContainer", Icons.Work);
+                case "in_review":
+                    return ("En revisión", "PrimaryContainer", "OnPrimaryContainer", Icons.Check);
+                case "resolved":
+                    return ("Resuelto", "SuccessContainer", "OnSuccessContainer", Icons.CheckCircle);
+                default:
+                    return ("Pendiente", "WarningContainer", "OnWarningContainer", Icons.Reports);
+            }
+        }
+
+        internal static string FormatTimestamp(long unixSeconds)
+        {
+            var local = DateTimeOffset.FromUnixTimeSeconds(unixSeconds).ToLocalTime();
+            return local.ToString("dd MMM yyyy · HH:mm 'h'", System.Globalization.CultureInfo.GetCultureInfo("es-ES"));
+        }
 
         internal static Style Style(string key) => (Style)CivixAppTheme.Shared[key];
 
