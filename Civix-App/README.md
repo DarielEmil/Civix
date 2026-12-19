@@ -11,6 +11,7 @@ Facilitar que las personas identifiquen incidencias de su comunidad, consulten s
 El proyecto es una vista previa interactiva para Android e iOS que incluye:
 
 - Registro e inicio de sesión conectados a la API de Civix.
+- Un video explicativo de 30 segundos en el registro, incluido en la app ([`civix_explainer.mp4`](Civix-App/Resources/Videos/civix_explainer.mp4)); se reproduce sin conexión ni sonido, y se pausa o reanuda al tocarlo.
 - Una página principal con categorías, resumen e incidencias recientes cargados desde la API.
 - Un mapa ilustrativo con filtros dinámicos por estado y categoría y acceso al detalle de cada incidencia.
 - Detalles de incidencias con historial de seguimiento y confirmación ciudadana real (`POST /incidents/{id}/confirm`).

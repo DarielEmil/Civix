@@ -22,6 +22,15 @@
                 <Label Text="Únete para reportar fallas urbanas y recibir avisos cuando se resuelvan."
                        Style="{StaticResource Muted}" />
             </StackLayout>
+            <Frame x:Name="VideoCard" Style="{StaticResource Card}" CornerRadius="16" Padding="0" IsClippedToBounds="True">
+                <Grid>
+                    <ui:CivixAppVideo x:Name="Video" Source="civix_explainer" IsPlaying="True"
+                                      AutomationProperties.IsInAccessibleTree="False"
+                                      Ended="Video_Ended" Failed="Video_Failed" />
+                    <Button x:Name="VideoButton" BackgroundColor="Transparent" Clicked="Video_Clicked"
+                            AutomationProperties.Name="Pausar el video sobre cómo usar Civix" />
+                </Grid>
+            </Frame>
             <Frame Style="{StaticResource Card}" CornerRadius="16" Padding="18">
                 <StackLayout Spacing="12">
                     <ui:CivixAppField x:Name="FullName" FieldName="Nombre completo" Glyph="{x:Static ui:Icons.Person}"
