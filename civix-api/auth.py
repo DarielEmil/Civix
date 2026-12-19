@@ -115,8 +115,7 @@ async def login(body: LoginRequest, database: DatabaseSession, response: Respons
     return LoginResponse(access_token=token)
 
 
-@router.get("/me")
-async def me(
+async def get_current_user(
     database: DatabaseSession,
     credentials: Annotated[HTTPAuthorizationCredentials | None, Depends(bearer)],
 ) -> PublicUser:
@@ -135,3 +134,11 @@ async def me(
     if user is None:
         raise unauthorized()
     return PublicUser(id=user.id, full_name=user.full_name, email=user.email, location=user.location)
+
+
+CurrentUser = Annotated[PublicUser, Depends(get_current_user)]
+
+
+@router.get("/me")
+async def me(user: CurrentUser) -> PublicUser:
+    return user

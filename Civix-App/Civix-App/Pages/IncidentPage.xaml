@@ -9,21 +9,26 @@
                     AutomationProperties.Name="Volver atrás" Clicked="Back_Clicked" />
             <StackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
                 <Label Text="Detalle de incidencia" Style="{StaticResource Title}" HorizontalTextAlignment="Center" />
-                <Label x:Name="Reference" Text="#FC-2026-0842" Style="{StaticResource Mono}" HorizontalTextAlignment="Center" />
+                <Label x:Name="Reference" Style="{StaticResource Mono}" HorizontalTextAlignment="Center" IsVisible="False" />
             </StackLayout>
             <Button Grid.Column="2" Text="{x:Static ui:Icons.Share}" Style="{StaticResource IconButton}"
                     AutomationProperties.Name="Compartir incidencia" IsEnabled="False" />
         </Grid>
         <ScrollView Grid.Row="1">
             <StackLayout Spacing="20">
-                <Grid HeightRequest="224">
-                    <Image x:Name="Photo" Aspect="AspectFill" />
-                    <Frame BackgroundColor="{StaticResource OnSurface}" HorizontalOptions="End" VerticalOptions="End"
-                           Margin="12" Padding="8,4" CornerRadius="14" HasShadow="False">
-                        <Label Text="1 foto de muestra" Style="{StaticResource Caption}" TextColor="{StaticResource OnPrimary}" />
-                    </Frame>
+                <Grid x:Name="HeaderBanner" HeightRequest="140" BackgroundColor="{StaticResource PrimaryContainer}">
+                    <ContentView x:Name="HeaderIcon" HorizontalOptions="Center" VerticalOptions="Center" />
                 </Grid>
                 <StackLayout Padding="16,0,16,20" Spacing="18">
+                    <ActivityIndicator x:Name="LoadingIndicator" IsRunning="False" IsVisible="False"
+                                       Color="{StaticResource Primary}" HorizontalOptions="Center" />
+                    <Frame x:Name="ErrorBanner" IsVisible="False" Style="{StaticResource Card}"
+                           BackgroundColor="{StaticResource TertiaryContainer}" BorderColor="{StaticResource Error}">
+                        <StackLayout Spacing="8">
+                            <Label x:Name="ErrorLabel" Style="{StaticResource Muted}" TextColor="{StaticResource OnTertiaryContainer}" />
+                            <Button Text="Reintentar" Style="{StaticResource LinkButton}" HorizontalOptions="Start" Clicked="Retry_Clicked" />
+                        </StackLayout>
+                    </Frame>
                     <StackLayout Spacing="10">
                         <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
                             <Label x:Name="CategoryName" Style="{StaticResource Caption}" TextColor="{StaticResource Primary}"
@@ -32,7 +37,7 @@
                         </Grid>
                         <Label x:Name="IncidentTitle" Style="{StaticResource Heading}" />
                         <Label x:Name="Description" Style="{StaticResource Muted}" />
-                        <Label x:Name="Date" Text="Publicado el 8 dic 2026 · 10:15 h" Style="{StaticResource Caption}" />
+                        <Label x:Name="Date" Style="{StaticResource Caption}" IsVisible="False" />
                     </StackLayout>
                     <Frame x:Name="Confirmations" Style="{StaticResource Card}" Padding="16">
                         <Grid ColumnDefinitions="44,*" ColumnSpacing="10">
@@ -42,7 +47,7 @@
                                        TextColor="{StaticResource OnSecondaryContainer}" />
                             </Frame>
                             <StackLayout Grid.Column="1" VerticalOptions="Center" Spacing="3">
-                                <Label Text="24 ciudadanos" Style="{StaticResource Title}" />
+                                <Label x:Name="ConfirmationCountLabel" Text="0 ciudadanos" Style="{StaticResource Title}" />
                                 <Label Text="confirmaron este problema" Style="{StaticResource Muted}" />
                             </StackLayout>
                         </Grid>
@@ -58,6 +63,7 @@
                     </StackLayout>
                     <StackLayout x:Name="Timeline" Spacing="12">
                         <Label Text="Seguimiento del reporte" Style="{StaticResource SectionTitle}" />
+                        <StackLayout x:Name="TimelineItems" Spacing="12" />
                     </StackLayout>
                 </StackLayout>
             </StackLayout>

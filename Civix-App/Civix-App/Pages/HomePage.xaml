@@ -20,13 +20,7 @@
             <Grid Grid.Column="1" HeightRequest="48" VerticalOptions="Center">
                 <Button Text="{x:Static ui:Icons.Bell}" Style="{StaticResource IconButton}"
                         IsEnabled="False" VerticalOptions="Center"
-                        AutomationProperties.Name="Notificaciones, 3 sin leer" />
-                <Frame Padding="0" WidthRequest="18" HeightRequest="18" CornerRadius="9"
-                       HorizontalOptions="End" VerticalOptions="Start" HasShadow="False"
-                       BackgroundColor="{StaticResource Error}" InputTransparent="True">
-                    <Label Text="3" Style="{StaticResource Caption}" TextColor="{StaticResource OnError}"
-                           HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
-                </Frame>
+                        AutomationProperties.Name="Notificaciones" />
             </Grid>
         </Grid>
 
@@ -52,20 +46,20 @@
                     <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
                         <Frame Style="{StaticResource Card}">
                             <StackLayout Spacing="2">
-                                <Label Text="18" Style="{StaticResource Headline}" TextColor="{StaticResource Primary}" />
-                                <Label Text="Activas cerca" Style="{StaticResource Caption}" />
+                                <Label x:Name="ActiveCount" Text="–" Style="{StaticResource Headline}" TextColor="{StaticResource Primary}" />
+                                <Label Text="Activas" Style="{StaticResource Caption}" />
                             </StackLayout>
                         </Frame>
                         <Frame Grid.Column="1" Style="{StaticResource Card}">
                             <StackLayout Spacing="2">
-                                <Label Text="42" Style="{StaticResource Headline}" TextColor="{StaticResource Success}" />
+                                <Label x:Name="ResolvedCount" Text="–" Style="{StaticResource Headline}" TextColor="{StaticResource Success}" />
                                 <Label Text="Resueltas" Style="{StaticResource Caption}" />
                             </StackLayout>
                         </Frame>
                         <Frame Grid.Column="2" Style="{StaticResource Card}">
                             <StackLayout Spacing="2">
-                                <Label Text="24 h" Style="{StaticResource Headline}" />
-                                <Label Text="Respuesta" Style="{StaticResource Caption}" />
+                                <Label x:Name="TotalCount" Text="–" Style="{StaticResource Headline}" />
+                                <Label Text="Total" Style="{StaticResource Caption}" />
                             </StackLayout>
                         </Frame>
                     </Grid>
@@ -82,6 +76,16 @@
                         <Label Text="Incidencias recientes" Style="{StaticResource SectionTitle}" />
                         <Button Grid.Column="1" Text="Explorar todas" Style="{StaticResource LinkButton}" Clicked="Map_Clicked" />
                     </Grid>
+                    <ActivityIndicator x:Name="LoadingIndicator" IsRunning="False" IsVisible="False"
+                                       Color="{StaticResource Primary}" HorizontalOptions="Center" Margin="0,8" />
+                    <Frame x:Name="ErrorBanner" IsVisible="False" Style="{StaticResource Card}"
+                           BackgroundColor="{StaticResource TertiaryContainer}" BorderColor="{StaticResource Error}">
+                        <StackLayout Spacing="8">
+                            <Label x:Name="ErrorLabel" Style="{StaticResource Muted}" TextColor="{StaticResource OnTertiaryContainer}" />
+                            <Button Text="Reintentar" Style="{StaticResource LinkButton}" HorizontalOptions="Start" Clicked="Retry_Clicked" />
+                        </StackLayout>
+                    </Frame>
+                    <StackLayout x:Name="IncidentsList" Spacing="10" />
                 </StackLayout>
             </StackLayout>
         </ScrollView>

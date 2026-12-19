@@ -10,25 +10,74 @@
                         AutomationProperties.Name="Volver atrás" Clicked="Back_Clicked" />
                 <StackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
                     <Label Text="Nuevo reporte" Style="{StaticResource Title}" HorizontalTextAlignment="Center" />
-                    <Label Text="Paso 1 de 4 · Categoría" Style="{StaticResource Caption}" HorizontalTextAlignment="Center" />
+                    <Label x:Name="StepLabel" Text="Paso 1 de 2 · Categoría" Style="{StaticResource Caption}" HorizontalTextAlignment="Center" />
                 </StackLayout>
             </Grid>
-            <ProgressBar Progress="0.25" ProgressColor="{StaticResource Primary}"
-                         AutomationProperties.Name="Progreso del reporte: 1 de 4" />
+            <ProgressBar x:Name="StepProgress" Progress="0.5" ProgressColor="{StaticResource Primary}"
+                         AutomationProperties.Name="Progreso del reporte" />
         </StackLayout>
         <ScrollView Grid.Row="1">
             <StackLayout Padding="16,20,16,16" Spacing="16">
-                <StackLayout Spacing="4">
-                    <Label Text="¿Qué problema deseas reportar?" Style="{StaticResource Heading}" />
-                    <Label Text="Selecciona la categoría que mejor describa la incidencia para enviarla al área correcta."
-                           Style="{StaticResource Muted}" />
+                <ActivityIndicator x:Name="LoadingIndicator" IsRunning="False" IsVisible="False"
+                                   Color="{StaticResource Primary}" HorizontalOptions="Center" />
+                <Frame x:Name="ErrorBanner" IsVisible="False" Style="{StaticResource Card}"
+                       BackgroundColor="{StaticResource TertiaryContainer}" BorderColor="{StaticResource Error}">
+                    <StackLayout Spacing="8">
+                        <Label x:Name="ErrorLabel" Style="{StaticResource Muted}" TextColor="{StaticResource OnTertiaryContainer}" />
+                        <Button x:Name="RetryButton" Text="Reintentar" Style="{StaticResource LinkButton}"
+                                HorizontalOptions="Start" Clicked="Retry_Clicked" />
+                    </StackLayout>
+                </Frame>
+
+                <StackLayout x:Name="CategoryStep" Spacing="16">
+                    <StackLayout Spacing="4">
+                        <Label Text="¿Qué problema deseas reportar?" Style="{StaticResource Heading}" />
+                        <Label Text="Selecciona la categoría que mejor describa la incidencia para enviarla al área correcta."
+                               Style="{StaticResource Muted}" />
+                    </StackLayout>
+                    <StackLayout x:Name="Options" Spacing="10" />
                 </StackLayout>
-                <StackLayout x:Name="Options" Spacing="10" />
+
+                <StackLayout x:Name="DetailsStep" IsVisible="False" Spacing="14">
+                    <StackLayout Spacing="4">
+                        <Label Text="Describe la incidencia" Style="{StaticResource Heading}" />
+                        <Label x:Name="SelectedCategoryHint" Style="{StaticResource Muted}" />
+                    </StackLayout>
+
+                    <StackLayout Spacing="4">
+                        <Label Text="Título" Style="{StaticResource Caption}" />
+                        <Frame Style="{StaticResource Card}" Padding="12,0">
+                            <Entry x:Name="TitleEntry" Style="{StaticResource Field}" MaxLength="140"
+                                   Placeholder="Ej. Bache profundo frente a la escuela" />
+                        </Frame>
+                    </StackLayout>
+
+                    <StackLayout Spacing="4">
+                        <Label Text="Ubicación" Style="{StaticResource Caption}" />
+                        <Frame Style="{StaticResource Card}" Padding="12,0">
+                            <Entry x:Name="LocationEntry" Style="{StaticResource Field}" MaxLength="200"
+                                   Placeholder="Calle, número o colonia" />
+                        </Frame>
+                    </StackLayout>
+
+                    <StackLayout Spacing="4">
+                        <Label Text="Descripción" Style="{StaticResource Caption}" />
+                        <Frame Style="{StaticResource Card}" Padding="12,8">
+                            <Editor x:Name="DescriptionEditor" AutoSize="TextChanges" MinimumHeightRequest="96"
+                                    MaxLength="1000" BackgroundColor="Transparent"
+                                    TextColor="{StaticResource OnSurface}"
+                                    PlaceholderColor="{StaticResource OnSurfaceVariant}"
+                                    Placeholder="Describe el daño, riesgo o referencia visual…" />
+                        </Frame>
+                    </StackLayout>
+                </StackLayout>
             </StackLayout>
         </ScrollView>
         <StackLayout Grid.Row="2" BackgroundColor="{StaticResource CardSurface}" Padding="16,10" Spacing="6">
-            <Label x:Name="PreviewMessage" IsVisible="False" Style="{StaticResource Muted}" />
-            <Button Text="Continuar a evidencias" Style="{StaticResource PrimaryButton}" Clicked="Continue_Clicked" />
+            <Label x:Name="ValidationMessage" IsVisible="False" Style="{StaticResource Muted}"
+                   TextColor="{StaticResource Error}" />
+            <Button x:Name="PrimaryActionButton" Text="Continuar a detalles"
+                    Style="{StaticResource PrimaryButton}" Clicked="Action_Clicked" />
         </StackLayout>
     </Grid>
 </ui:CivixAppPage>

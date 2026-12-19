@@ -30,21 +30,29 @@
                     <StackLayout Spacing="12">
                         <BoxView HeightRequest="4" WidthRequest="36" HorizontalOptions="Center"
                                  Color="{StaticResource OutlineVariant}" CornerRadius="2" />
-                        <Grid ColumnDefinitions="80,*" ColumnSpacing="12">
-                            <Frame Padding="0" HeightRequest="80" CornerRadius="12" HasShadow="False" IsClippedToBounds="True">
-                                <Image x:Name="Thumbnail" Aspect="AspectFill" />
-                            </Frame>
-                            <StackLayout Grid.Column="1" Spacing="4" VerticalOptions="Center">
-                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="6">
-                                    <Label x:Name="IncidentCategory" Style="{StaticResource Caption}" TextColor="{StaticResource Primary}"
-                                           VerticalOptions="Center" />
-                                    <ContentView x:Name="IncidentBadge" Grid.Column="1" />
-                                </Grid>
-                                <Label x:Name="IncidentTitle" Style="{StaticResource Title}" />
-                                <Label x:Name="IncidentLocation" Style="{StaticResource Muted}" />
-                            </StackLayout>
-                        </Grid>
-                        <Button Text="Ver detalle de incidencia" Style="{StaticResource PrimaryButton}" Clicked="Detail_Clicked" />
+                        <ActivityIndicator x:Name="LoadingIndicator" IsRunning="False" IsVisible="False"
+                                           Color="{StaticResource Primary}" HorizontalOptions="Center" />
+                        <StackLayout x:Name="StateBox" IsVisible="False" Spacing="6">
+                            <Label x:Name="StateTitle" Style="{StaticResource Title}" />
+                            <Label x:Name="StateMessage" Style="{StaticResource Muted}" />
+                            <Button x:Name="RetryButton" Text="Reintentar" Style="{StaticResource LinkButton}"
+                                    HorizontalOptions="Start" IsVisible="False" Clicked="Retry_Clicked" />
+                        </StackLayout>
+                        <StackLayout x:Name="IncidentCard" IsVisible="False" Spacing="12">
+                            <Grid ColumnDefinitions="64,*" ColumnSpacing="12">
+                                <ContentView x:Name="ThumbnailIcon" VerticalOptions="Center" HorizontalOptions="Center" />
+                                <StackLayout Grid.Column="1" Spacing="4" VerticalOptions="Center">
+                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="6">
+                                        <Label x:Name="IncidentCategory" Style="{StaticResource Caption}" TextColor="{StaticResource Primary}"
+                                               VerticalOptions="Center" />
+                                        <ContentView x:Name="IncidentBadge" Grid.Column="1" />
+                                    </Grid>
+                                    <Label x:Name="IncidentTitle" Style="{StaticResource Title}" />
+                                    <Label x:Name="IncidentLocation" Style="{StaticResource Muted}" />
+                                </StackLayout>
+                            </Grid>
+                            <Button x:Name="DetailButton" Text="Ver detalle de incidencia" Style="{StaticResource PrimaryButton}" Clicked="Detail_Clicked" />
+                        </StackLayout>
                     </StackLayout>
                 </Frame>
             </Grid>

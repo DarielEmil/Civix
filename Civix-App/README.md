@@ -11,12 +11,12 @@ Facilitar que las personas identifiquen incidencias de su comunidad, consulten s
 El proyecto es una vista previa interactiva para Android e iOS que incluye:
 
 - Registro e inicio de sesión conectados a la API de Civix.
-- Una página principal con categorías y ejemplos de incidencias recientes.
-- Un mapa ilustrativo con filtros y acceso al detalle de cada incidencia.
-- Detalles de incidencias, incluidos su estado y ejemplos de seguimiento.
-- Selección de una categoría para iniciar un reporte.
+- Una página principal con categorías, resumen e incidencias recientes cargados desde la API.
+- Un mapa ilustrativo con filtros dinámicos por estado y categoría y acceso al detalle de cada incidencia.
+- Detalles de incidencias con historial de seguimiento y confirmación ciudadana real (`POST /incidents/{id}/confirm`).
+- Flujo de nuevo reporte en dos pasos (categoría y detalles) que envía `POST /incidents`.
 
-Las incidencias y ubicaciones mostradas son datos de ejemplo. La recuperación de contraseña, el envío de evidencias y la confirmación de incidencias aún no están disponibles.
+La recuperación de contraseña y la subida de fotografías aún no están disponibles.
 
 ## Tecnología y estructura
 
@@ -28,7 +28,7 @@ Las vistas XAML y su código C# están en [`Civix-App/Pages/`](Civix-App/Pages/)
 
 En `Debug` la URL predeterminada es `http://10.0.2.2:8000` en el emulador de Android y `http://127.0.0.1:8000` en el simulador de iOS. Para apuntar a otro entorno, agrega `-p:CivixApiBaseUrl=https://api.ejemplo.com` al comando de MSBuild. Las compilaciones `Release` necesitan una URL HTTPS explícita; las direcciones HTTP solo se aceptan para el host local de desarrollo en `Debug`.
 
-La app consulta `POST /auth/register`, `POST /auth/login` y `GET /auth/me`. Cada arranque comienza en Inicio de sesión y cerrar sesión descarta el token en memoria.
+La app consulta `POST /auth/register`, `POST /auth/login`, `GET /auth/me`, `GET /categories`, `GET /incidents`, `GET /incidents/{id}`, `POST /incidents` y `POST /incidents/{id}/confirm`. Cada arranque comienza en Inicio de sesión y cerrar sesión descarta el token en memoria.
 
 ## Android
 
