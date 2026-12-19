@@ -39,6 +39,10 @@
     <Compile Include="Main.cs" />
     <Compile Include="AppDelegate.cs" />
     <Compile Include="CivixAppFieldEntryRenderer.cs" />
+    <Compile Include="CivixAppVideoRenderer.cs" />
+    <BundleResource Include="..\Civix-App\Resources\Videos\civix_explainer.mp4">
+      <Link>Resources\civix_explainer.mp4</Link>
+    </BundleResource>
     <None Include="Info.plist" />
     <InterfaceDefinition Include="Resources\LaunchScreen.storyboard" />
   </ItemGroup>

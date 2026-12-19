@@ -19,6 +19,19 @@ namespace CivixApp.Pages
 
         protected override bool OnBackButtonPressed() => !Form.IsEnabled || base.OnBackButtonPressed();
 
+        private void Video_Clicked(object sender, EventArgs e)
+        {
+            Video.IsPlaying = !Video.IsPlaying;
+            DescribeVideoButton();
+        }
+
+        private void Video_Ended(object sender, EventArgs e) => DescribeVideoButton();
+
+        private void DescribeVideoButton() => AutomationProperties.SetName(
+            VideoButton, $"{(Video.IsPlaying ? "Pausar" : "Reproducir")} el video sobre cómo usar Civix");
+
+        private void Video_Failed(object sender, EventArgs e) => VideoCard.IsVisible = false;
+
         private async void Back_Clicked(object sender, EventArgs e)
         {
             if (!Form.IsEnabled)
