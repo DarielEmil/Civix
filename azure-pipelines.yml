@@ -32,7 +32,9 @@ parameters:
     default: none
 
 variables:
-  projectDir: Civix-App/Civix-App.Android
+  # No llamarla projectDir: pisaría la propiedad ProjectDir de MSBuild.
+  civixAndroidDir: Civix-App/Civix-App.Android
+  # Queda vacío cuando apiBaseUrl es 'none'.
   apiArgument: ${{ replace(format('-p:CivixApiBaseUrl="{0}"', parameters.apiBaseUrl), '-p:CivixApiBaseUrl="none"', '') }}
 
 jobs:
@@ -40,6 +42,7 @@ jobs:
     displayName: Compilar Android (Xamarin)
     timeoutInMinutes: '30'
     pool:
+      # No usar windows-latest: las imágenes más nuevas ya no incluyen Xamarin.
       vmImage: windows-2022
     steps:
       - checkout: self
@@ -52,7 +55,7 @@ jobs:
       - task: MSBuild@1
         displayName: Compilar y firmar APK
         inputs:
-          solution: $(projectDir)/Civix-App.Android.csproj
+          solution: $(civixAndroidDir)/Civix-App.Android.csproj
           msbuildVersion: '17.0'
           configuration: ${{ parameters.configuration }}
           msbuildArguments: >-
@@ -66,7 +69,7 @@ jobs:
       - task: CopyFiles@2
         displayName: Copiar APK
         inputs:
-          SourceFolder: $(projectDir)/bin/${{ parameters.configuration }}
+          SourceFolder: $(civixAndroidDir)/bin/${{ parameters.configuration }}
           Contents: '*-Signed.apk'
           TargetFolder: $(Build.ArtifactStagingDirectory)
 
