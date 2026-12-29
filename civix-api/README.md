@@ -18,6 +18,15 @@ DATABASE_PATH=/ruta/a/civix.sqlite3 .venv/bin/python -m uvicorn main:app --host 
 
 Para detener el servidor local, pulsa `Ctrl+C`.
 
+## Pruebas
+
+```sh
+.venv/bin/python -m pip install -r requirements-dev.txt
+.venv/bin/python -m pytest
+```
+
+Las pruebas usan una base SQLite temporal y no tocan `data/civix.sqlite3`. Los nombres `test_cpNN_…` corresponden a los casos CP-NN del plan de pruebas.
+
 ## Docker Compose
 
 ```sh

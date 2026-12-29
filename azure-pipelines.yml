@@ -1,0 +1,80 @@
+name: $(Date:yyyyMMdd)$(Rev:.r)
+
+trigger:
+  branches:
+    include:
+      - main
+  paths:
+    include:
+      - Civix-App
+      - azure-pipelines.yml
+
+pr:
+  branches:
+    include:
+      - main
+  paths:
+    include:
+      - Civix-App
+      - azure-pipelines.yml
+
+parameters:
+  - name: configuration
+    displayName: Configuración de compilación
+    type: string
+    default: Debug
+    values:
+      - Debug
+      - Release
+  - name: apiBaseUrl
+    displayName: URL HTTPS de la API (obligatoria en Release)
+    type: string
+    default: none
+
+variables:
+  # No llamarla projectDir: pisaría la propiedad ProjectDir de MSBuild.
+  civixAndroidDir: Civix-App/Civix-App.Android
+  # Queda vacío cuando apiBaseUrl es 'none'.
+  apiArgument: ${{ replace(format('-p:CivixApiBaseUrl="{0}"', parameters.apiBaseUrl), '-p:CivixApiBaseUrl="none"', '') }}
+
+jobs:
+  - job: BuildAndroid
+    displayName: Compilar Android (Xamarin)
+    timeoutInMinutes: '30'
+    pool:
+      # No usar windows-latest: las imágenes más nuevas ya no incluyen Xamarin.
+      vmImage: windows-2022
+    steps:
+      - checkout: self
+        fetchDepth: '1'
+
+      - pwsh: throw 'Release necesita una apiBaseUrl HTTPS.'
+        displayName: Validar URL de la API
+        condition: and(eq('${{ parameters.configuration }}', 'Release'), not(startsWith('${{ parameters.apiBaseUrl }}', 'https://')))
+
+      - task: MSBuild@1
+        displayName: Compilar y firmar APK
+        inputs:
+          solution: $(civixAndroidDir)/Civix-App.Android.csproj
+          msbuildVersion: '17.0'
+          configuration: ${{ parameters.configuration }}
+          msbuildArguments: >-
+            -restore
+            -t:SignAndroidPackage
+            -p:AndroidPackageFormat=apk
+            -p:AndroidSdkDirectory="$(ANDROID_HOME)"
+            -p:JavaSdkDirectory="$(JAVA_HOME_11_X64)"
+            $(apiArgument)
+
+      - task: CopyFiles@2
+        displayName: Copiar APK
+        inputs:
+          SourceFolder: $(civixAndroidDir)/bin/${{ parameters.configuration }}
+          Contents: '*-Signed.apk'
+          TargetFolder: $(Build.ArtifactStagingDirectory)
+
+      - task: PublishPipelineArtifact@1
+        displayName: Publicar APK
+        inputs:
+          targetPath: $(Build.ArtifactStagingDirectory)
+          artifact: civix-android-${{ parameters.configuration }}
